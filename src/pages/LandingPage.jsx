@@ -391,7 +391,7 @@ export default function LandingPage() {
                   {/* Price */}
                   <div>
                     <label className="block text-sm font-bold text-slate-800 mb-2">Giá tối đa</label>
-                    <input type="range" min={1000000} max={50000000} step={500000} value={filters.priceMax} onChange={(e) => setFilters(prev => ({...prev, priceMax: Number(e.target.value)}))} className="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600" />
+                    <input type="range" min={1000000} max={100000000} step={500000} value={filters.priceMax} onChange={(e) => setFilters(prev => ({...prev, priceMax: Number(e.target.value)}))} className="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600" />
                     <div className="text-xs text-emerald-600 font-bold mt-1 text-right">{formatPrice(filters.priceMax)}</div>
                   </div>
 
