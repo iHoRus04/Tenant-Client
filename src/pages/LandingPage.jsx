@@ -266,7 +266,7 @@ export default function LandingPage() {
 
           <img
 
-            src="../../public/bg_landing_page.png"
+            src="/bg_landing_page.png"
 
             alt="Nền Hero"
 
