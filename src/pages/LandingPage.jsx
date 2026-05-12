@@ -139,6 +139,7 @@ export default function LandingPage() {
                     const images = JSON.parse(room.images);
                     if (Array.isArray(images) && images.length > 0) displayImage = `http://localhost:8000/storage/${images[0]}`;
                 } catch (e) {
+                    console.error('Error parsing room images:', e);
                     if (typeof room.images === 'string' && room.images.length > 0) displayImage = `http://localhost:8000/storage/${room.images}`;
                 }
             }
@@ -170,7 +171,9 @@ export default function LandingPage() {
         const res = await fetch('http://127.0.0.1:8000/api/authenticated')
         const data = await res.json();
         if (data && data.authenticated) setUser(data.user);
-      } catch (err) {}
+      } catch (err) {
+        console.error('Error checking auth:', err);
+      }
     };
     checkAuth();
   }, []);
