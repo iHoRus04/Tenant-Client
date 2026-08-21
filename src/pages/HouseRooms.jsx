@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { MapPin, ArrowLeft, Home, Square, ArrowRight, Building } from 'lucide-react';
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { API_BASE_URL } from "../config";
 
 export default function HouseRooms() {
     const { id } = useParams();
@@ -16,13 +17,13 @@ export default function HouseRooms() {
             setLoading(true);
             try {
                 // Fetch house details
-                const housesRes = await fetch("http://localhost:8000/api/houses");
+                const housesRes = await fetch(`${API_BASE_URL}/houses`);
                 const housesData = await housesRes.json();
                 const found = housesData.data.find(h => h.id == id);
                 setHouse(found);
 
                 // Fetch rooms for this house
-                const roomsRes = await fetch(`http://localhost:8000/api/houses/${id}/rooms`);
+                const roomsRes = await fetch(`${API_BASE_URL}/houses/${id}/rooms`);
                 const roomsData = await roomsRes.json();
                 setRooms(roomsData.data || []);
             } catch (error) {

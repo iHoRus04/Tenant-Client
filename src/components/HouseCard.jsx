@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import { STORAGE_BASE_URL } from '../config';
 
 export default function HouseCard({ house }) {
   const navigate = useNavigate();
@@ -14,7 +15,7 @@ export default function HouseCard({ house }) {
       <div className="relative h-48 overflow-hidden">
         {house.image ? (
           <img 
-            src={`http://localhost:8000/storage/${house.image}`} 
+            src={`${STORAGE_BASE_URL}/${house.image}`} 
             alt={house.name}
             className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
           />

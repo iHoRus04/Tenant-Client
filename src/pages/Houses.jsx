@@ -4,6 +4,7 @@ import HouseCard from "../components/HouseCard";
 import { Search, MapPin, DollarSign } from 'lucide-react';
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { API_BASE_URL } from "../config";
 
 
 export default function Houses() {
@@ -11,7 +12,7 @@ export default function Houses() {
   const [houses, setHouses] = useState([]);
 
   useEffect(() => {
-    fetch("http://localhost:8000/api/houses")
+    fetch(`${API_BASE_URL}/houses`)
       .then((res) => {
         if (!res.ok) {
           throw new Error(`HTTP error! status: ${res.status}`);

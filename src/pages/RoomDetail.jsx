@@ -3,6 +3,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { MapPin, Home, Maximize, CheckCircle, ArrowLeft, Send, User, Phone, Mail, Calendar, Info, Map as MapIcon, ChevronLeft, ChevronRight } from 'lucide-react';
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { API_BASE_URL, STORAGE_BASE_URL } from "../config";
 
 export default function RoomDetail() {
     const { id } = useParams();
@@ -32,8 +33,8 @@ export default function RoomDetail() {
             try {
                 setLoading(true);
                 const [authRes, roomRes] = await Promise.all([
-                    fetch('http://localhost:8000/api/authenticated'),
-                    fetch(`http://localhost:8000/api/rooms/${id}`)
+                    fetch(`${API_BASE_URL}/authenticated`),
+                    fetch(`${API_BASE_URL}/rooms/${id}`)
                 ]);
 
                 if (authRes.ok) {
@@ -52,16 +53,16 @@ export default function RoomDetail() {
                         try {
                             const parsed = JSON.parse(rData.images);
                             if (Array.isArray(parsed) && parsed.length > 0) {
-                                imagesArray = parsed.map(p => `http://localhost:8000/storage/${p}`);
+                                imagesArray = parsed.map(p => `${STORAGE_BASE_URL}/${p}`);
                             }
                         } catch (e) {
                             if (typeof rData.images === 'string' && rData.images.length > 0) {
-                                imagesArray = [`http://localhost:8000/storage/${rData.images}`];
+                                imagesArray = [`${STORAGE_BASE_URL}/${rData.images}`];
                             }
                         }
                     }
                     if (imagesArray.length === 0 && rData.house?.image) {
-                        imagesArray = [`http://localhost:8000/storage/${rData.house.image}`];
+                        imagesArray = [`${STORAGE_BASE_URL}/${rData.house.image}`];
                     }
 
                     rData.imagesArray = imagesArray;
@@ -148,7 +149,7 @@ export default function RoomDetail() {
                 return;
             }
 
-            const response = await fetch("http://localhost:8000/api/renter-request", {
+            const response = await fetch(`${API_BASE_URL}/renter-request`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(formData)

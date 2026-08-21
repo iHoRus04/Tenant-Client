@@ -3,6 +3,7 @@ import { Search, Shield, Clock, Star, MapPin, Phone, Mail, ArrowRight, ChevronRi
 import RoomCard from '../components/RoomCard';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
+import { API_BASE_URL, STORAGE_BASE_URL } from '../config';
 
 // --- CUSTOM HOOK: SCROLL REVEAL ---
 const useScrollReveal = (dependency = null) => {
@@ -128,7 +129,7 @@ export default function LandingPage() {
     const fetchAvailableRooms = async () => {
       setLoading(true);
       try {
-        const response = await fetch('http://localhost:8000/api/rooms');
+        const response = await fetch(`${API_BASE_URL}/rooms`);
         const result = await response.json();
         
         if (result.success && result.data) {
@@ -137,13 +138,13 @@ export default function LandingPage() {
             if (room.images) {
                 try {
                     const images = JSON.parse(room.images);
-                    if (Array.isArray(images) && images.length > 0) displayImage = `http://localhost:8000/storage/${images[0]}`;
+                    if (Array.isArray(images) && images.length > 0) displayImage = `${STORAGE_BASE_URL}/${images[0]}`;
                 } catch (e) {
                     console.error('Error parsing room images:', e);
-                    if (typeof room.images === 'string' && room.images.length > 0) displayImage = `http://localhost:8000/storage/${room.images}`;
+                    if (typeof room.images === 'string' && room.images.length > 0) displayImage = `${STORAGE_BASE_URL}/${room.images}`;
                 }
             }
-            if (!displayImage && room.house?.image) displayImage = `http://localhost:8000/storage/${room.house.image}`;
+            if (!displayImage && room.house?.image) displayImage = `${STORAGE_BASE_URL}/${room.house.image}`;
 
             return {
                 ...room,
@@ -168,7 +169,7 @@ export default function LandingPage() {
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const res = await fetch('http://127.0.0.1:8000/api/authenticated')
+        const res = await fetch(`${API_BASE_URL}/authenticated`)
         const data = await res.json();
         if (data && data.authenticated) setUser(data.user);
       } catch (err) {

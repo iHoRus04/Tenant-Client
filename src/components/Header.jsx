@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Home, Menu, X, LayoutDashboard, LogOut } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { SERVER_URL } from '../config';
 
 export default function Header({ user }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -45,8 +46,8 @@ export default function Header({ user }) {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-in-out ${isScrolled
-          ? 'bg-teal-900/95 backdrop-blur-md shadow-lg py-3'
-          : 'bg-transparent py-6'
+        ? 'bg-teal-900/95 backdrop-blur-md shadow-lg py-3'
+        : 'bg-transparent py-6'
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -62,7 +63,7 @@ export default function Header({ user }) {
             </div>
             <Link to="/" className="text-xl font-bold text-white tracking-tight flex flex-col leading-none">
               <span>Dream</span>
-              <span className="text-emerald-400 text-xl font-extrabold tracking-widest">Houses</span>
+              <span className="text-emerald-400 text-xl font-extrabold tracking-widest">House</span>
             </Link>
           </div>
 
@@ -101,7 +102,7 @@ export default function Header({ user }) {
                   Xin chào, <strong className="text-white">{user.name}</strong>
                 </span>
                 <a
-                  href="http://127.0.0.1:8000"
+                  href={SERVER_URL}
                   className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-bold text-sm transition-all transform hover:-translate-y-0.5 ${isScrolled ? 'bg-emerald-500 hover:bg-emerald-400 text-white shadow-lg' : 'bg-white text-emerald-900 hover:bg-emerald-50 shadow-lg'}`}
                 >
                   <LayoutDashboard className="w-4 h-4" />
@@ -110,10 +111,10 @@ export default function Header({ user }) {
               </div>
             ) : (
               <>{/*
-                <a href="http://127.0.0.1:8000/login" className="text-white hover:text-emerald-300 font-bold text-sm transition-colors">
+                <a href={`${SERVER_URL}/login`} className="text-white hover:text-emerald-300 font-bold text-sm transition-colors">
                   Đăng nhập
                 </a>
-                <a href="http://127.0.0.1:8000/register" className={`px-6 py-2.5 rounded-full font-bold text-sm transition-all transform hover:-translate-y-0.5 ${isScrolled ? 'bg-emerald-500 hover:bg-emerald-400 text-white shadow-lg' : 'bg-white text-emerald-900 hover:bg-emerald-50 shadow-lg'}`}>
+                <a href={`${SERVER_URL}/register`} className={`px-6 py-2.5 rounded-full font-bold text-sm transition-all transform hover:-translate-y-0.5 ${isScrolled ? 'bg-emerald-500 hover:bg-emerald-400 text-white shadow-lg' : 'bg-white text-emerald-900 hover:bg-emerald-50 shadow-lg'}`}>
                   Đăng ký ngay
                 </a>
                 */}
@@ -159,16 +160,16 @@ export default function Header({ user }) {
                   <div className="px-4 py-2 text-white/60 text-sm">
                     Đang đăng nhập: <strong className="text-white">{user.name}</strong>
                   </div>
-                  <a href="http://127.0.0.1:8000" className="text-center py-3 rounded-xl bg-emerald-500 text-white font-bold hover:bg-emerald-400 shadow-lg flex items-center justify-center gap-2">
+                  <a href={SERVER_URL} className="text-center py-3 rounded-xl bg-emerald-500 text-white font-bold hover:bg-emerald-400 shadow-lg flex items-center justify-center gap-2">
                     <LayoutDashboard className="w-4 h-4" /> Truy cập Dashboard
                   </a>
                 </div>
               ) : (
                 <div className="grid grid-cols-2 gap-3">
-                  <a href="http://127.0.0.1:8000/login" className="text-center py-3 rounded-xl border border-white/10 text-white hover:bg-white/5 font-bold">
+                  <a href={`${SERVER_URL}/login`} className="text-center py-3 rounded-xl border border-white/10 text-white hover:bg-white/5 font-bold">
                     Đăng nhập
                   </a>
-                  <a href="http://127.0.0.1:8000/register" className="text-center py-3 rounded-xl bg-emerald-500 text-white font-bold hover:bg-emerald-400 shadow-lg">
+                  <a href={`${SERVER_URL}/register`} className="text-center py-3 rounded-xl bg-emerald-500 text-white font-bold hover:bg-emerald-400 shadow-lg">
                     Đăng ký
                   </a>
                 </div>
